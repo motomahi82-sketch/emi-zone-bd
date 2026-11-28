@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI ZONE BD — স্মার্টফোন কিস্তি ও EMI পোর্টাল</title>
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0a58ca;
+      --navy: #071e46;
+      --navy-soft: #10326e;
+      --bg: #f3f7fc;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #526077;
+      --border: #dce6f5;
+      --accent-bg: #eaf2ff;
+      --success: #0f766e;
+      --success-bg: #e6f7f5;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 10px 28px rgba(7, 30, 70, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Top Announcement & Header */
+    .top-strip {
+      background: var(--navy);
+      color: #dbeafe;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+
+    .top-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .support-link {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .support-link:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 62%, var(--primary) 100%);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 6px 22px rgba(7, 30, 70, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #dbeafe;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-white:hover {
+      background: #eef5ff;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-soft {
+      background: var(--accent-bg);
+      color: var(--navy);
+      border: 1px solid #c5dafc;
+    }
+
+    .btn-soft:hover {
+      background: #d8e7ff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-soft) 52%, var(--primary) 100%);
+      color: var(--white);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #eff6ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 15px;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .highlight-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .highlight-box span {
+      font-size: 12.5px;
+      color: #dbeafe;
+    }
+
+    /* Filter & Search Bar */
+    .filter-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #f8fbff;
+      color: var(--navy);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active,
+    .pill:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd8ee;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14);
+    }
+
+    /* Section Heading */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 21px;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(7, 30, 70, 0.12);
+    }
+
+    /* 9:16 Vertical Poster Box */
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 390px;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--primary-dark) 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+      background: linear-gradient(165deg, var(--navy) 0%, #0d3b88 55%, var(--primary) 100%);
+    }
+
+    .poster-brand-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .poster-model-center {
+      text-align: center;
+    }
+
+    .poster-model-center .year-chip {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .poster-model-center h3 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .poster-model-center p {
+      font-size: 13px;
+      color: #dbeafe;
+    }
+
+    .poster-foot-tag {
+      font-size: 12px;
+      color: #bfdbfe;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 8px;
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .tag-pill {
+      background: rgba(7, 30, 70, 0.85);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .tag-blue {
+      background: var(--primary);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .specs-line {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price-box {
+      background: #f4f8ff;
+      border: 1px solid #d9e7ff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-main {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .price-sub {
+      font-size: 11.5px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* Detail & Application View */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .detail-poster {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--navy);
+    }
+
+    .detail-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+    }
+
+    .meta-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e7effb;
+      font-size: 14px;
+    }
+
+    .meta-table td:first-child {
+      color: var(--muted);
+      width: 38%;
+      font-weight: 600;
+    }
+
+    .meta-table td:last-child {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Tenure Selector */
+    .tenure-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .tenure-btn {
+      border: 1.5px solid #c9daf6;
+      background: #f8fbff;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tenure-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .calc-card {
+      background: linear-gradient(145deg, #f3f8ff 0%, #e7f0ff 100%);
+      border: 1px solid #c8dcfb;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed #bfd4f5;
+      font-size: 14px;
+    }
+
+    .calc-row:last-child {
+      border-bottom: none;
+      padding-top: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Form Layout */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Payment Box */
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .pay-card {
+      border: 1.5px solid #cfe0fa;
+      background: #f9fbff;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .pay-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pay-badge {
+      font-weight: 800;
+      font-size: 14px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      color: #ffffff;
+    }
+
+    .pay-bkash {
+      background: #d81b60;
+    }
+
+    .pay-nagad {
+      background: #e65100;
+    }
+
+    .pay-number {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .preview-thumb {
+      max-width: 210px;
+      max-height: 210px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      display: none;
+      object-fit: contain;
+      background: #f8fafc;
+    }
+
+    /* Success Receipt */
+    .receipt-box {
+      background: var(--success-bg);
+      border: 1px solid #99f6e4;
+      color: #064e3b;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .st-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .st-approved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .st-rejected {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #dbeafe;
+      padding: 24px 16px;
+      margin-top: 36px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-poster {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid,
+      .payment-methods,
+      .hero-highlights {
+        grid-template-columns: 1fr;
+      }
+      .tenure-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Strip -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>সহজ কিস্তিতে স্মার্টফোন — ১৫% ডাউন পেমেন্ট ও ৩, ৬, ৯, ১২ মাসের কিস্তি সুবিধা</span>
+      <a class="support-link" href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer">
+        Telegram সাপোর্ট: @dihan_24_7
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-mark">EZ</div>
+        <div>
+          <div class="brand-title">EMI ZONE BD</div>
+          <div class="brand-sub">TECNO ও Infinix অফিসিয়াল কিস্তি পোর্টাল</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-white btn-sm" onclick="goHome()">হোম ও ফোনসমূহ</button>
+        <a class="btn btn-outline-light btn-sm" href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer">
+          @dihan_24_7
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: HOME / CATALOG ==================== -->
+    <section id="homeView">
+      <div class="hero">
+        <div>
+          <span class="hero-badge">২০২৫ ও ২০২৬ স্মার্টফোন কালেকশন</span>
+          <h1>সহজ শর্তে TECNO ও Infinix স্মার্টফোন কিস্তিতে নিন</h1>
+          <p>
+            মাত্র ১৫% ডাউন পেমেন্ট দিন, অবশিষ্ট টাকার ওপর এককালীন ৫% সুদে ৩, ৬, ৯ অথবা ১২ মাসের কিস্তিতে পছন্দের স্মার্টফোন বুঝে নিন সারা দেশে ৬৪ জেলায়।
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-white" onclick="scrollToCatalog()">ফোন দেখুন</button>
+            <a class="btn btn-outline-light" href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer">
+              কাস্টমার কেয়ার (@dihan_24_7)
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-box">
+            <strong>১৫%</strong>
+            <span>ন্যূনতম ডাউন পেমেন্ট</span>
+          </div>
+          <div class="highlight-box">
+            <strong>৫% এককালীন</strong>
+            <span>বাকি টাকার ওপর সুদ</span>
+          </div>
+          <div class="highlight-box">
+            <strong>৩ / ৬ / ৯ / ১২ মাস</strong>
+            <span>সুবিধাজনক কিস্তির মেয়াদ</span>
+          </div>
+          <div class="highlight-box">
+            <strong>৬৪ জেলা</strong>
+            <span>সারা দেশে ডেলিভারি ও আবেদন</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search -->
+      <div class="filter-panel" id="catalogControls">
+        <div class="filter-pills">
+          <button class="pill active" data-brand="ALL" onclick="setBrandFilter('ALL', this)">সব ফোন</button>
+          <button class="pill" data-brand="TECNO" onclick="setBrandFilter('TECNO', this)">TECNO</button>
+          <button class="pill" data-brand="Infinix" onclick="setBrandFilter('Infinix', this)">Infinix</button>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            class="input"
+            placeholder="মডেল, RAM/ROM বা কালার খুঁজুন..."
+            oninput="renderCatalog()"
+          />
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 id="catalogHeading">উপলব্ধ স্মার্টফোনসমূহ (২০২৫–২০২৬)</h2>
+        <p id="catalogCount"></p>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRODUCT DETAIL & EMI CALCULATOR ==================== -->
+    <section id="detailView" class="hidden">
+      <div style="margin-bottom:14px;">
+        <button class="btn btn-soft btn-sm" onclick="goHome()">← সব ফোনে ফিরে যান</button>
+      </div>
+
+      <div class="panel">
+        <div class="detail-grid" id="detailContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EMI APPLICATION & DOWN PAYMENT ==================== -->
+    <section id="applyView" class="hidden">
+      <div style="margin-bottom:14px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-soft btn-sm" id="backToDetailBtn">← ফোনের বিবরণে ফিরুন</button>
+        <button class="btn btn-soft btn-sm" onclick="goHome()">হোমে যান</button>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <h2>EMI আবেদন ও ডাউন পেমেন্ট ফর্ম</h2>
+            <p id="applyProductSummary" style="margin-top:4px; font-weight:600; color:var(--primary-dark);"></p>
+          </div>
+        </div>
+
+        <form id="emiApplicationForm" onsubmit="submitApplication(event)">
+          <!-- Step 1: Personal & Nominee Info -->
+          <h3 style="color:var(--navy); font-size:17px; margin:10px 0 12px;">১. আবেদনকারী ও নমিনির তথ্য</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="applicantName">আবেদনকারীর পূর্ণ নাম *</label>
+              <input type="text" id="applicantName" class="input" required placeholder="NID অনুযায়ী পূর্ণ নাম লিখুন" />
+            </div>
+
+            <div class="form-group">
+              <label for="applicantPhone">মোবাইল নম্বর *</label>
+              <input type="tel" id="applicantPhone" class="input" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" />
+            </div>
+
+            <div class="form-group">
+              <label for="applicantNid">জাতীয় পরিচয়পত্র (NID) নম্বর *</label>
+              <input type="text" id="applicantNid" class="input" required minlength="10" maxlength="17" placeholder="NID নম্বর লিখুন" />
+            </div>
+
+            <div class="form-group">
+              <label for="districtSelect">জেলা (বাংলাদেশের ৬৪ জেলা) *</label>
+              <select id="districtSelect" class="select" required>
+                <option value="">-- জেলা নির্বাচন করুন --</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="presentAddress">বিস্তারিত ঠিকানা (থানা / পোস্ট অফিস / গ্রাম বা রোড) *</label>
+              <input type="text" id="presentAddress" class="input" required placeholder="সম্পূর্ণ ঠিকানা লিখুন" />
+            </div>
+
+            <div class="form-group">
+              <label for="applicantPhoto">আবেদনকারীর ছবি *</label>
+              <input type="file" id="applicantPhoto" class="input" accept="image/*" required onchange="previewImage(this, 'applicantPhotoPreview')" />
+              <img id="applicantPhotoPreview" class="preview-thumb" alt="আবেদনকারীর ছবি প্রিভিউ" />
+            </div>
+
+            <div class="form-group">
+              <label for="nidPhoto">NID কার্ডের ছবি *</label>
+              <input type="file" id="nidPhoto" class="input" accept="image/*" required onchange="previewImage(this, 'nidPhotoPreview')" />
+              <img id="nidPhotoPreview" class="preview-thumb" alt="NID ছবি প্রিভিউ" />
+            </div>
+
+            <div class="form-group">
+              <label for="nomineeName">নমিনির নাম *</label>
+              <input type="text" id="nomineeName" class="input" required placeholder="নমিনির পূর্ণ নাম" />
+            </div>
+
+            <div class="form-group">
+              <label for="nomineeRelation">নমিনির সাথে সম্পর্ক ও ফোন নম্বর *</label>
+              <input type="text" id="nomineeRelation" class="input" required placeholder="যেমন: পিতা - 017XXXXXXXX" />
+            </div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;" />
+
+          <!-- Step 2: EMI Summary & Down Payment -->
+          <h3 style="color:var(--navy); font-size:17px; margin-bottom:10px;">২. ডাউন পেমেন্ট ও মোবাইল ব্যাংকিং (bKash / Nagad)</h3>
+          <div class="calc-card" id="applyCalcBox"></div>
+
+          <div class="payment-methods">
+            <div class="pay-card">
+              <div class="pay-card-head">
+                <span class="pay-badge pay-bkash">bKash</span>
+                <button type="button" class="btn btn-soft btn-sm" onclick="copyText('01737082740', 'বিকাশ নম্বর কপি হয়েছে')">
+                  নম্বর কপি
+                </button>
+              </div>
+              <div class="pay-number">01737082740</div>
+              <div class="hint">Send Money / Cash Out করে নির্ধারিত ডাউন পেমেন্ট পাঠান</div>
+            </div>
+
+            <div class="pay-card">
+              <div class="pay-card-head">
+                <span class="pay-badge pay-nagad">Nagad</span>
+                <button type="button" class="btn btn-soft btn-sm" onclick="copyText('01737208277', 'নগদ নম্বর কপি হয়েছে')">
+                  নম্বর কপি
+                </button>
+              </div>
+              <div class="pay-number">01737208277</div>
+              <div class="hint">Send Money করে নির্ধারিত ডাউন পেমেন্ট পাঠান</div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="paymentMethod">পেমেন্ট মাধ্যম *</label>
+              <select id="paymentMethod" class="select" required>
+                <option value="bKash">bKash (01737082740)</option>
+                <option value="Nagad">Nagad (01737208277)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="senderNumber">যে নম্বর থেকে টাকা পাঠানো হয়েছে *</label>
+              <input type="tel" id="senderNumber" class="input" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" />
+            </div>
+
+            <div class="form-group">
+              <label for="transactionId">Transaction ID (TrxID) *</label>
+              <input type="text" id="transactionId" class="input" required placeholder="যেমন: 9X7K4M2P1L" />
+            </div>
+
+            <div class="form-group">
+              <label for="paymentScreenshot">পেমেন্টের স্ক্রিনশট *</label>
+              <input type="file" id="paymentScreenshot" class="input" accept="image/*" required onchange="previewImage(this, 'paymentScreenshotPreview')" />
+              <img id="paymentScreenshotPreview" class="preview-thumb" alt="পেমেন্ট স্ক্রিনশট প্রিভিউ" />
+            </div>
+          </div>
+
+          <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="submit" class="btn btn-primary">আবেদন জমা দিন</button>
+            <a class="btn btn-soft" href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer">
+              সহায়তা লাগলে @dihan_24_7 এ মেসেজ করুন
+            </a>
+          </div>
+        </form>
+
+        <div id="applicationSuccessBox" class="receipt-box hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>EMI ZONE BD</strong> — TECNO ও Infinix স্মার্টফোন কিস্তি সেবা
+      </div>
+      <div>
+        কাস্টমার সাপোর্ট Telegram:
+        <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:700; text-decoration:none;">
+          @dihan_24_7
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DISTRICTS_64 = [
+      "বাগেরহাট", "বান্দরবান", "বরগুনা", "বরিশাল", "ভোলা", "বগুড়া", "ব্রাহ্মণবাড়িয়া", "চাঁদপুর",
+      "চাঁপাইনবাবগঞ্জ", "চট্টগ্রাম", "চুয়াডাঙ্গা", "কক্সবাজার", "কুমিল্লা", "ঢাকা", "দিনাজপুর", "ফরিদপুর",
+      "ফেনী", "গাইবান্ধা", "গাজীপুর", "গোপালগঞ্জ", "হবিগঞ্জ", "জামালপুর", "যশোর", "ঝালকাঠি",
+      "ঝিনাইদহ", "জয়পুরহাট", "খাগড়াছড়ি", "খুলনা", "কিশোরগঞ্জ", "কুড়িগ্রাম", "কুষ্টিয়া", "লক্ষ্মীপুর",
+      "লালমনিরহাট", "মাদারীপুর", "মাগুরা", "মানিকগঞ্জ", "মেহেরপুর", "মৌলভীবাজার", "মুন্সীগঞ্জ", "ময়মনসিংহ",
+      "নওগাঁ", "নড়াইল", "নারায়ণগঞ্জ", "নরসিংদী", "নাটোর", "নেত্রকোণা", "নীলফামারী", "নোয়াখালী",
+      "পাবনা", "পঞ্চগড়", "পটুয়াখালী", "পিরোজপুর", "রাজবাড়ী", "রাজশাহী", "রাঙ্গামাটি", "রংপুর",
+      "সাতক্ষীরা", "শরীয়তপুর", "শেরপুর", "সিরাজগঞ্জ", "সুনামগঞ্জ", "সিলেট", "টাঙ্গাইল", "ঠাকুরগাঁও"
+    ];
+
+    // 2025 & 2026 TECNO and Infinix catalog
+    const PHONES = [
+      {
+        id: "tecno-spark-30c-2025",
+        brand: "TECNO",
+        model: "TECNO SPARK 30C",
+        year: 2025,
+        price: 14999,
+        ram: "6GB RAM",
+        rom: "128GB ROM",
+        colors: ["Orbit Black", "Orbit White", "Magic Skin Green"],
+        posterUrl: "",
+        highlights: "৫০০০mAh ব্যাটারি, ১২০Hz ডিসপ্লে, ৫০MP মেইন ক্যামেরা"
+      },
+      {
+        id: "tecno-camon-30s-2025",
+        brand: "TECNO",
+        model: "TECNO CAMON 30S",
+        year: 2025,
+        price: 22999,
+        ram: "8GB RAM",
+        rom: "256GB ROM",
+        colors: ["Nebula Violet", "Dawn Gold", "Interstellar Grey"],
+        posterUrl: "",
+        highlights: "AMOLED ডিসপ্লে, OIS ক্যামেরা, ৩৩W ফাস্ট চার্জিং"
+      },
+      {
+        id: "tecno-pova-6-neo-2025",
+        brand: "TECNO",
+        model: "TECNO POVA 6 NEO",
+        year: 2025,
+        price: 18999,
+        ram: "8GB RAM",
+        rom: "128GB ROM",
+        colors: ["Speed Black", "Comet Green", "Starry Silver"],
+        posterUrl: "",
+        highlights: "৭০০০mAh বিশাল ব্যাটারি, ১২০Hz স্মুথ ডিসপ্লে"
+      },
+      {
+        id: "tecno-spark-50-2026",
+        brand: "TECNO",
+        model: "TECNO SPARK 50",
+        year: 2026,
+        price: 16499,
+        ram: "8GB RAM",
+        rom: "128GB ROM",
+        colors: ["Cobalt Blue", "Frost White", "Midnight Blue"],
+        posterUrl: "",
+        highlights: "২০২৬ ভার্টিক্যাল এডিশন, ১২০Hz ডিসপ্লে, ফাস্ট চার্জ"
+      },
+      {
+        id: "tecno-camon-40-pro-2026",
+        brand: "TECNO",
+        model: "TECNO CAMON 40 PRO",
+        year: 2026,
+        price: 29999,
+        ram: "8GB RAM",
+        rom: "256GB ROM",
+        colors: ["Galaxy Blue", "Emerald Green", "Obsidian Black"],
+        posterUrl: "",
+        highlights: "২০২৬ প্রো সিরিজ, AI ক্যামেরা, AMOLED প্যানেল"
+      },
+      {
+        id: "infinix-hot-50-2025",
+        brand: "Infinix",
+        model: "Infinix HOT 50",
+        year: 2025,
+        price: 15999,
+        ram: "8GB RAM",
+        rom: "128GB ROM",
+        colors: ["Sleek Black", "Sage Green", "Titanium Grey"],
+        posterUrl: "",
+        highlights: "১২০Hz ডিসপ্লে, ৫০MP ক্যামেরা, ১৮W চার্জিং"
+      },
+      {
+        id: "infinix-note-40-2025",
+        brand: "Infinix",
+        model: "Infinix NOTE 40",
+        year: 2025,
+        price: 24999,
+        ram: "8GB RAM",
+        rom: "256GB ROM",
+        colors: ["Obsidian Black", "Titan Gold"],
+        posterUrl: "",
+        highlights: "AMOLED ডিসপ্লে, ১০৮MP ক্যামেরা, ৪৫W ফাস্ট চার্জ"
+      },
+      {
+        id: "infinix-smart-9-hd-2025",
+        brand: "Infinix",
+        model: "Infinix SMART 9 HD",
+        year: 2025,
+        price: 11499,
+        ram: "4GB RAM",
+        rom: "64GB ROM",
+        colors: ["Mint Green", "Metallic Black", "Coral Gold"],
+        posterUrl: "",
+        highlights: "সাশ্রয়ী বাজেট ফোন, ৫০০০mAh ব্যাটারি"
+      },
+      {
+        id: "infinix-hot-60-pro-2026",
+        brand: "Infinix",
+        model: "Infinix HOT 60 PRO",
+        year: 2026,
+        price: 19499,
+        ram: "8GB RAM",
+        rom: "256GB ROM",
+        colors: ["Ocean Blue", "Pearl White", "Carbon Black"],
+        posterUrl: "",
+        highlights: "২০২৬ নতুন মডেল, স্লিম বডি, ১২০Hz ডিসপ্লে"
+      },
+      {
+        id: "infinix-note-50-pro-2026",
+        brand: "Infinix",
+        model: "Infinix NOTE 50 PRO",
+        year: 2026,
+        price: 28999,
+        ram: "12GB RAM",
+        rom: "256GB ROM",
+        colors: ["Sapphire Blue", "Graphite Black", "Silver Mist"],
+        posterUrl: "",
+        highlights: "২০২৬ নোট সিরিজ, প্রিমিয়াম ডিসপ্লে ও ফাস্ট চার্জিং"
+      }
+    ];
+
+    let currentBrand = "ALL";
+    let selectedPhoneId = PHONES[0].id;
+    let selectedMonths = 6;
+
+    // EMI Rule:
+    // 1) Down Payment = 15% of phone price
+    // 2) Remaining Balance = Price - Down Payment
+    // 3) Flat Interest = 5% (one-time) on Remaining Balance
+    // 4) Total Payable = Down Payment + Remaining Balance + (Remaining Balance * 0.05)
+    // 5) Monthly Installment = (Remaining Balance + Remaining Balance * 0.05) / months
+    function calculateEmi(price, months) {
+      const downPayment = Math.round(price * 0.15);
+      const remainingPrincipal = price - downPayment;
+      const flatInterest = Math.round(remainingPrincipal * 0.05);
+      const totalFinanced = remainingPrincipal + flatInterest;
+      const monthlyInstallment = Math.round(totalFinanced / months);
+      const totalPayable = downPayment + totalFinanced;
+
+      return {
+        price,
+        months,
+        downPayment,
+        remainingPrincipal,
+        flatInterest,
+        totalFinanced,
+        monthlyInstallment,
+        totalPayable
+      };
+    }
+
+    function formatBDT(amount) {
+      return "৳" + Number(amount).toLocaleString("en-BD");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(text));
+      } else {
+        showToast(text);
+      }
+    }
+
+    function renderPosterHTML(phone) {
+      if (phone.posterUrl && phone.posterUrl.trim() !== "") {
+        return `<img src="${phone.posterUrl}" alt="${phone.model}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="poster-fallback" style="display:none;">
+            <span class="poster-brand-tag">${phone.brand} • ${phone.ram} / ${phone.rom}</span>
+            <div class="poster-model-center">
+              <span class="year-chip">${phone.year} MODEL</span>
+              <h3>${phone.model}</h3>
+              <p>${phone.colors.join(" • ")}</p>
+            </div>
+            <div class="poster-foot-tag">EMI ZONE BD • ৯:১৬ পোস্টার</div>
+          </div>`;
+      }
+
+      return `
+        <div class="poster-fallback">
+          <span class="poster-brand-tag">${phone.brand} • ${phone.ram} / ${phone.rom}</span>
+          <div class="poster-model-center">
+            <span class="year-chip">${phone.year} MODEL</span>
+            <h3>${phone.model}</h3>
+            <p>${phone.colors.join(" • ")}</p>
+          </div>
+          <div class="poster-foot-tag">EMI ZONE BD • ১৫% ডাউন পেমেন্ট</div>
+        </div>
+      `;
+    }
+
+    function setBrandFilter(brand, btnEl) {
+      currentBrand = brand;
+      document.querySelectorAll(".pill").forEach((el) => el.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = PHONES.filter((p) => {
+        const brandMatch = currentBrand === "ALL" || p.brand === currentBrand;
+        const textMatch =
+          !query ||
+          p.model.toLowerCase().includes(query) ||
+          p.brand.toLowerCase().includes(query) ||
+          p.ram.toLowerCase().includes(query) ||
+          p.rom.toLowerCase().includes(query) ||
+          String(p.year).includes(query) ||
+          p.colors.some((c) => c.toLowerCase().includes(query));
+        return brandMatch && textMatch;
+      });
+
+      document.getElementById("catalogCount").textContent = `${filtered.length}টি মডেল পাওয়া গেছে`;
+      const grid = document.getElementById("productGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center;">কোনো ফোন পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((phone) => {
+          const emi6 = calculateEmi(phone.price, 6);
+          return `
+            <article class="card">
+              <div class="poster-wrap">
+                ${renderPosterHTML(phone)}
+                <div class="badge-row">
+                  <span class="tag-pill tag-blue">${phone.brand}</span>
+                  <span class="tag-pill">${phone.year}</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${phone.model}</h3>
+                <div class="specs-line">${phone.ram} • ${phone.rom}</div>
+                <div class="specs-line">কালার: ${phone.colors.join(", ")}</div>
+                <div class="price-box">
+                  <div>
+                    <div style="font-size:11.5px; color:var(--muted);">পূর্ণ মূল্য</div>
+                    <div class="price-main">${formatBDT(phone.price)}</div>
+                  </div>
+                  <div class="price-sub">
+                    ডাউন পেমেন্ট: ${formatBDT(emi6.downPayment)}<br/>
+                    ৬ মাসে: ${formatBDT(emi6.monthlyInstallment)}/মাস
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button class="btn btn-soft btn-sm" onclick="openDetail('${phone.id}')">বিস্তারিত ও EMI</button>
+                  <button class="btn btn-primary btn-sm" onclick="openApply('${phone.id}', ${selectedMonths})">আবেদন করুন</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openDetail(phoneId) {
+      selectedPhoneId = phoneId;
+      const phone = PHONES.find((p) => p.id === phoneId) || PHONES[0];
+      selectedPhoneId = phone.id;
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("applyView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+
+      renderDetailView(phone);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderDetailView(phone) {
+      const emi = calculateEmi(phone.price, selectedMonths);
+      const colorOptions = phone.colors
+        .map((c, idx) => `<option value="${c}" ${idx === 0 ? "selected" : ""}>${c}</option>`)
+        .join("");
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="detail-poster">
+          ${renderPosterHTML(phone)}
+        </div>
+
+        <div>
+          <span class="tag-pill tag-blue" style="display:inline-block; margin-bottom:8px;">${phone.brand} • ${phone.year} মডেল</span>
+          <h2 style="font-size:25px; color:var(--navy); margin-bottom:6px;">${phone.model}</h2>
+          <p style="color:var(--muted); margin-bottom:12px;">${phone.highlights}</p>
+
+          <table class="meta-table">
+            <tr>
+              <td>ব্র্যান্ড</td>
+              <td>${phone.brand}</td>
+            </tr>
+            <tr>
+              <td>রিলিজ বছর</td>
+              <td>${phone.year}</td>
+            </tr>
+            <tr>
+              <td>RAM ও ROM</td>
+              <td>${phone.ram} / ${phone.rom}</td>
+            </tr>
+            <tr>
+              <td>উপলব্ধ কালার</td>
+              <td>${phone.colors.join(", ")}</td>
+            </tr>
+            <tr>
+              <td>নগদ / পূর্ণ মূল্য</td>
+              <td style="font-size:18px; color:var(--primary-dark);">${formatBDT(phone.price)}</td>
+            </tr>
+          </table>
+
+          <div class="form-group" style="max-width:300px; margin-bottom:14px;">
+            <label for="detailColorSelect">পছন্দের কালার নির্বাচন করুন</label>
+            <select id="detailColorSelect" class="select">${colorOptions}</select>
+          </div>
+
+          <label style="font-size:13.5px; font-weight:700; color:var(--navy);">কিস্তির মেয়াদ নির্বাচন করুন</label>
+          <div class="tenure-grid">
+            ${[3, 6, 9, 12]
+              .map(
+                (m) => `
+                <button
+                  type="button"
+                  class="tenure-btn ${selectedMonths === m ? "active" : ""}"
+                  onclick="selectTenure(${m})"
+                >
+                  ${m} মাস
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-row">
+              <span>ফোনের মূল্য</span>
+              <strong>${formatBDT(emi.price)}</strong>
+            </div>
+            <div class="calc-row">
+              <span>ডাউন পেমেন্ট (১৫%)</span>
+              <strong>${formatBDT(emi.downPayment)}</strong>
+            </div>
+            <div class="calc-row">
+              <span>অবশিষ্ট মূল টাকা</span>
+              <strong>${formatBDT(emi.remainingPrincipal)}</strong>
+            </div>
+            <div class="calc-row">
+              <span>এককালীন সুদ (অবশিষ্ট টাকার ওপর ৫%)</span>
+              <strong>${formatBDT(emi.flatInterest)}</strong>
+            </div>
+            <div class="calc-row">
+              <span>মাসিক কিস্তি (${emi.months} মাস)</span>
+              <span style="color:var(--primary-dark);">${formatBDT(emi.monthlyInstallment)} / মাস</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openApply('${phone.id}', ${selectedMonths})">
+              EMI-এর জন্য আবেদন করুন
+            </button>
+            <a class="btn btn-soft" href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer">
+              প্রশ্ন থাকলে @dihan_24_7 এ যোগাযোগ করুন
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectTenure(months) {
+      selectedMonths = months;
+      const phone = PHONES.find((p) => p.id === selectedPhoneId) || PHONES[0];
+      renderDetailView(phone);
+    }
+
+    function openApply(phoneId, months) {
+      selectedPhoneId = phoneId;
+      selectedMonths = months || selectedMonths;
+      const phone = PHONES.find((p) => p.id === selectedPhoneId) || PHONES[0];
+      const emi = calculateEmi(phone.price, selectedMonths);
+
+      const colorEl = document.getElementById("detailColorSelect");
+      const chosenColor = colorEl ? colorEl.value : phone.colors[0];
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("applyView").classList.remove("hidden");
+
+      document.getElementById("applicationSuccessBox").classList.add("hidden");
+      document.getElementById("emiApplicationForm").classList.remove("hidden");
+
+      document.getElementById("backToDetailBtn").onclick = () => openDetail(phone.id);
+
+      document.getElementById("applyProductSummary").textContent =
+        `${phone.model} (${phone.ram}/${phone.rom}, কালার: ${chosenColor}) • মেয়াদ: ${selectedMonths} মাস`;
+
+      document.getElementById("applyCalcBox").innerHTML = `
+        <div class="calc-row">
+          <span>ফোনের মূল্য</span>
+          <strong>${formatBDT(emi.price)}</strong>
+        </div>
+        <div class="calc-row">
+          <span>অবশিষ্ট মূল টাকা ও এককালীন ৫% সুদ</span>
+          <strong>${formatBDT(emi.remainingPrincipal)} + ${formatBDT(emi.flatInterest)}</strong>
+        </div>
+        <div class="calc-row">
+          <span>মাসিক কিস্তি (${emi.months} মাস)</span>
+          <strong>${formatBDT(emi.monthlyInstallment)} / মাস</strong>
+        </div>
+        <div class="calc-row">
+          <span>এখনই পাঠাতে হবে ডাউন পেমেন্ট (১৫%)</span>
+          <span style="color:var(--primary-dark);">${formatBDT(emi.downPayment)}</span>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function populateDistricts() {
+      const select = document.getElementById("districtSelect");
+      DISTRICTS_64.forEach((district) => {
+        const opt = document.createElement("option");
+        opt.value = district;
+        opt.textContent = district;
+        select.appendChild(opt);
+      });
+    }
+
+    function previewImage(input, previewId) {
+      const img = document.getElementById(previewId);
+      if (!img) return;
+      const file = input.files && input.files[0];
+      if (!file) {
+        img.style.display = "none";
+        img.src = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        img.src = e.target.result;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitApplication(event) {
+      event.preventDefault();
+      const phone = PHONES.find((p) => p.id === selectedPhoneId) || PHONES[0];
+      const emi = calculateEmi(phone.price, selectedMonths);
+
+      const appId = "EZBD-" + Math.floor(100000 + Math.random() * 900000);
+      const name = document.getElementById("applicantName").value.trim();
+      const phoneNum = document.getElementById("applicantPhone").value.trim();
+      const nid = document.getElementById("applicantNid").value.trim();
+      const district = document.getElementById("districtSelect").value;
+      const address = document.getElementById("presentAddress").value.trim();
+      const nomineeName = document.getElementById("nomineeName").value.trim();
+      const nomineeRel = document.getElementById("nomineeRelation").value.trim();
+      const payMethod = document.getElementById("paymentMethod").value;
+      const senderNum = document.getElementById("senderNumber").value.trim();
+      const trxId = document.getElementById("transactionId").value.trim();
+
+      const record = {
+        appId,
+        createdAt: new Date().toLocaleString("bn-BD"),
+        status: "Pending",
+        phoneModel: phone.model,
+        brand: phone.brand,
+        price: emi.price,
+        months: emi.months,
+        downPayment: emi.downPayment,
+        monthlyInstallment: emi.monthlyInstallment,
+        name,
+        phoneNum,
+        nid,
+        district,
+        address,
+        nomineeName,
+        nomineeRel,
+        payMethod,
+        senderNum,
+        trxId
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem("emi_zone_bd_applications") || "[]");
+        existing.unshift(record);
+        localStorage.setItem("emi_zone_bd_applications", JSON.stringify(existing));
+      } catch (err) {
+        // Ignore storage errors if private mode blocks storage
+      }
+
+      document.getElementById("emiApplicationForm").classList.add("hidden");
+      const box = document.getElementById("applicationSuccessBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="font-size:19px;">আবেদনটি সফলভাবে জমা হয়েছে!</h3>
+          <span class="status-pill st-pending">যাচাইাধীন (Pending)</span>
+        </div>
+        <p style="margin-bottom:12px;">
+          আপনার আবেদন আইডি: <strong>${appId}</strong>। আমাদের টিম আপনার তথ্য, NID ও পেমেন্ট যাচাই করে দ্রুত যোগাযোগ করবে।
+        </p>
+        <table class="meta-table" style="margin:0 0 14px;">
+          <tr><td>আবেদনকারীর নাম</td><td>${name} (${phoneNum})</td></tr>
+          <tr><td>জেলা ও ঠিকানা</td><td>${district} — ${address}</td></tr>
+          <tr><td>NID নম্বর</td><td>${nid}</td></tr>
+          <tr><td>নমিনি</td><td>${nomineeName} (${nomineeRel})</td></tr>
+          <tr><td>নির্বাচিত ফোন</td><td>${phone.model} (${emi.months} মাস)</td></tr>
+          <tr><td>ডাউন পেমেন্ট ও মাসিক কিস্তি</td><td>${formatBDT(emi.downPayment)} • ${formatBDT(emi.monthlyInstallment)}/মাস</td></tr>
+          <tr><td>পেমেন্ট তথ্য</td><td>${payMethod} থেকে ${senderNum} • TrxID: <strong>${trxId}</strong></td></tr>
+        </table>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy btn-sm" onclick="goHome()">হোমপেজে ফিরে যান</button>
+          <a class="btn btn-soft btn-sm" href="https://t.me/dihan_24_7" target="_blank" rel="noopener noreferrer">
+            দ্রুত আপডেটের জন্য @dihan_24_7 এ মেসেজ করুন
+          </a>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("applyView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      renderCatalog();
+    }
+
+    function scrollToCatalog() {
+      document.getElementById("catalogControls").scrollIntoView({ behavior: "smooth" });
+    }
+
+    populateDistricts();
+    renderCatalog();
+  </script>
+</body>
+</html>
